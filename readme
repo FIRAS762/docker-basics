@@ -1,0 +1,24 @@
+- app.py : Python script that prints a message and reads STUDENT_NAME env var.
+- Dockerfile : Docker image definition.
+
+docker build -t docker-basics:1.0 .
+
+
+docker run --name basics_noenv docker-basics:1.0
+
+docker run --name basics_withenv -e STUDENT_NAME="Ali" docker-basics:1.0
+
+docker ps
+docker ps -a
+docker logs basics_withenv
+docker inspect basics_withenv
+
+
+docker stop basics_withenv basics_noenv
+docker rm basics_withenv basics_noenv
+docker rmi docker-basics:1.0
+
+- How to build and run a basic docker image.
+- How to pass environment variables with -e.
+- Difference between running and stopped containers (docker ps vs docker ps -a).
+- Importance of cleaning up unused images and containers.
